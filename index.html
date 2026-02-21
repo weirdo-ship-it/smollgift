@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Small Gift For You <3</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    background:#111;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    width:90%;
+    max-width:600px;
+    box-shadow:0 0 30px rgba(255,255,255,0.05);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.6s ease;
+}
+
+.slide.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 28px;
+    border:none;
+    border-radius:12px;
+    background:#1f1f1f;
+    color:white;
+    cursor:pointer;
+}
+
+.envelope{
+    font-size:90px;
+}
+
+/* VIDEO BULAT */
+.profileGif{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    margin-bottom:20px;
+    box-shadow:0 0 20px rgba(255,255,255,0.15);
+}
+
+/* MEMORY GAME */
+.game{
+    display:grid;
+    grid-template-columns:repeat(3,80px);
+    gap:15px;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.card{
+    width:80px;
+    height:80px;
+    background:#222;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    cursor:pointer;
+    border-radius:10px;
+}
+
+.flipped{
+    background:#333;
+}
+
+/* SHAKE */
+#giftBox{
+    font-size:90px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.shake{
+    animation:shake 0.3s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(-6px);}
+    25%{transform:translateX(6px);}
+    50%{transform:translateX(-6px);}
+    75%{transform:translateX(6px);}
+    100%{transform:translateX(0);}
+}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    top:-50px;
+    font-size:30px;
+    animation:fall linear forwards;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+img{
+    width:100%;
+    max-width:350px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+/* ===== WATERMARK ===== */
+.watermark{
+    position:fixed;
+    bottom:12px;
+    width:100%;
+    text-align:center;
+    font-size:12px;
+    letter-spacing:1px;
+    color:rgba(255,255,255,0.25);
+    pointer-events:none;
+    user-select:none;
+    z-index:999;
+}
+
+/* ===== MOBILE RESPONSIVE FIX (DITAMBAHKAN) ===== */
+@media (max-width:768px){
+
+    body{
+        padding:20px;
+        align-items:center;
+    }
+
+    .slide{
+        width:94%;
+        max-width:none;
+        padding:28px;
+        min-height:75vh;
+    }
+
+    h1{
+        font-size:22px;
+    }
+
+    h2{
+        font-size:20px;
+    }
+
+    p{
+        font-size:16px;
+        line-height:1.6;
+    }
+
+    button{
+        font-size:16px;
+        padding:14px 24px;
+    }
+
+    .envelope{
+        font-size:110px;
+    }
+
+    #cake{
+        font-size:110px !important;
+    }
+
+    #giftBox{
+        font-size:120px;
+    }
+
+    .profileGif{
+        width:150px;
+        height:150px;
+    }
+
+    .game{
+        grid-template-columns:repeat(3,90px);
+        gap:18px;
+    }
+
+    .card{
+        width:90px;
+        height:90px;
+        font-size:38px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+    <div class="envelope">✉️</div>
+    <p>I made something small like this, I hope you like it.</p>
+    <button onclick="startExperience()">Buka</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+    <p>close ur eyes and make a wish, baru tiup lilinnya!</p>
+    <div id="cake" style="font-size:90px;">🎂</div>
+    <button onclick="blowCandle()">tiup lilinnya</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+
+    <video id="profileVideo" class="profileGif" loop muted playsinline preload="auto">
+        <source src="evernight.mp4" type="video/mp4">
+    </video>
+
+    <h1>Happy Birthday ya!🎉</h1>
+
+    <p>
+    Happy 19th ya ka! i hope this new chapter treats u gently and brings u closer to the things u’ve been dreaming about.
+    </p>
+
+    <p>
+    Semoga dengan bertambahnya usia kamu, kamu makin kuat, makin sabar, dan semoga kamu jadi pribadi yang lebih baik dari hari ke hari n hope anything u want can be achieved easily.
+    </p>
+
+    <p>
+        May life be gentle with u,
+may ur dreams find their way to u,
+and may u always be surrounded by people who truly care about u.
+Happy 19th, WYATB! you deserve good things.
+    </p>
+
+    <h1 style="margin-top:30px;">Happy Level-up Day!</h1>
+
+    <p>
+    dari al untuk ka rae (idk what's ur real name or how do i call u lol)
+    </p>
+
+    <button onclick="startGame()">claim ur gift here</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="slide4">
+    <h2>Memory Game 🎮</h2>
+    <div class="game" id="gameBoard"></div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" id="slide5">
+    <p>Tap the gift box 3 times</p>
+    <div id="giftBox" onclick="tapGift()">🎁</div>
+    <div id="giftContent" style="display:none;">
+        <img src="gift.png">
+        <p>Congratulation u got a free welkin, already sent to ur account! aku gatau mau ngasih hadiah apa, cuma aku pikir momen ini deket sama rerun 2 char yang kamu suka, so semoga ini bisa bantu kamu pulangin 2 char itu (semoga keberuntungan kemarin terulang lagi di banner sekarang ) :D</p>
+    </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== WATERMARK HTML ===== -->
+<div class="watermark">
+    Crafted by al
+</div>
+
+<script>
+
+/* ===== START EXPERIENCE (HP SAFE AUDIO) ===== */
+function startExperience(){
+    const music = document.getElementById("music");
+    music.volume = 0.6;
+    music.play().catch(()=>{});
+    goToSlide(2);
+}
+
+/* ===== SLIDE CONTROL ===== */
+function goToSlide(num){
+    document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+    document.getElementById("slide"+num).classList.add("active");
+
+    const video = document.getElementById("profileVideo");
+    if(video){
+        if(num === 3){
+            video.currentTime = 0;
+            video.play().catch(()=>{});
+        }else{
+            video.pause();
+            video.currentTime = 0;
+        }
+    }
+}
+
+function blowCandle(){
+    document.getElementById("cake").innerHTML="🎂💨";
+    setTimeout(()=>goToSlide(3),800);
+}
+
+/* MEMORY GAME */
+let giftCount=0;
+let firstCard=null;
+let secondCard=null;
+let lockBoard=false;
+let matches=0;
+
+function startGame(){
+    goToSlide(4);
+    const icons=["⭐","⭐","🎉","🎉","💖","💖"];
+    icons.sort(()=>0.5-Math.random());
+
+    const board=document.getElementById("gameBoard");
+    board.innerHTML="";
+    matches=0;
+
+    icons.forEach(icon=>{
+        const card=document.createElement("div");
+        card.classList.add("card");
+        card.dataset.icon=icon;
+        card.onclick=flipCard;
+        board.appendChild(card);
+    });
+}
+
+function flipCard(){
+    if(lockBoard) return;
+    if(this.classList.contains("flipped")) return;
+
+    this.textContent=this.dataset.icon;
+    this.classList.add("flipped");
+
+    if(!firstCard){
+        firstCard=this;
+        return;
+    }
+
+    secondCard=this;
+    lockBoard=true;
+
+    if(firstCard.dataset.icon===secondCard.dataset.icon){
+        matches++;
+        resetTurn();
+        if(matches===3){
+            setTimeout(()=>goToSlide(5),800);
+        }
+    }else{
+        setTimeout(()=>{
+            firstCard.textContent="";
+            secondCard.textContent="";
+            firstCard.classList.remove("flipped");
+            secondCard.classList.remove("flipped");
+            resetTurn();
+        },700);
+    }
+}
+
+function resetTurn(){
+    firstCard=null;
+    secondCard=null;
+    lockBoard=false;
+}
+
+/* CONFETTI */
+function launchConfetti(){
+    for(let i=0;i<30;i++){
+        const confetti=document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.innerHTML="🎉";
+        confetti.style.left=Math.random()*100+"vw";
+        confetti.style.animationDuration=(Math.random()*1+1.5)+"s";
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),2000);
+    }
+}
+
+/* GIFT */
+function tapGift(){
+    giftCount++;
+    const box=document.getElementById("giftBox");
+    box.classList.add("shake");
+    setTimeout(()=>box.classList.remove("shake"),300);
+
+    if(giftCount>=3){
+        box.style.display="none";
+        document.getElementById("giftContent").style.display="block";
+        launchConfetti();
+    }
+}
+
+</script>
+
+</body>
+</html>
